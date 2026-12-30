@@ -264,7 +264,7 @@
           "slug": "project-08-optimize-hotpath-lab",
           "path": "projects/phase-2-mechanical-sympathy/project-08-optimize-hotpath-lab",
           "title": "Mechanical-Sympathy Lab",
-          "description": "Apply all Phase 2 techniques sequentially to a deliberately slow message handler (v0 through v7), measuring p50/p99 latency after each change and documenting the transformation log — targeting at least 20x improvement at p50 and 50x at p99.",
+          "description": "Apply all Phase 2 techniques sequentially to a deliberately slow message handler (v0 through v7), measuring p50/p99 latency after each change and documenting the transformation log — measuring and explaining the improvement at p50 and p99.",
           "tech": [
             "C++17",
             "CRTP",
@@ -281,7 +281,7 @@
     {
       "id": "phase-3-lockfree-concurrency",
       "title": "Lock-Free Concurrency for Trading",
-      "goal": "Move data between threads without locks: atomics and memory ordering, SPSC/MPSC ring buffers, the LMAX Disruptor sequencer, busy-spin, and thread-per-core pinning.",
+      "goal": "Move data between threads without locks: atomics and memory ordering, SPSC/MPSC ring buffers, the Disruptor sequencer pattern, busy-spin, and thread-per-core pinning.",
       "projectCount": 8,
       "projects": [
         {
@@ -302,7 +302,7 @@
           "slug": "project-02-spsc-ring",
           "path": "projects/phase-3-lockfree-concurrency/project-02-spsc-ring",
           "title": "The SPSC Ring Buffer (Production-Grade)",
-          "description": "Build a production-grade SPSC ring buffer with power-of-two masking, cache-line-separated head/tail, correct acquire/release orderings, and measured throughput exceeding 100 M msg/s — the workhorse of HFT inter-thread pipelines.",
+          "description": "Build a production-grade SPSC ring buffer with power-of-two masking, cache-line-separated head/tail, correct acquire/release orderings, and throughput you measure and explain — the workhorse of HFT inter-thread pipelines.",
           "tech": [
             "C++17",
             "std::atomic",
@@ -331,8 +331,8 @@
         {
           "slug": "project-04-disruptor",
           "path": "projects/phase-3-lockfree-concurrency/project-04-disruptor",
-          "title": "The LMAX Disruptor Pattern",
-          "description": "Build a simplified but functionally complete LMAX Disruptor with pre-allocated ring buffer, monotonic sequence counter, single-writer producer, and multiple independent broadcast consumers — then benchmark it against a mutex queue to understand each source of performance gain.",
+          "title": "The Disruptor Pattern",
+          "description": "Build a simplified but functionally complete Disruptor, a ring-buffer design used by low-latency exchanges, with pre-allocated ring buffer, monotonic sequence counter, single-writer producer, and multiple independent broadcast consumers — then benchmark it against a mutex queue to understand each source of performance gain.",
           "tech": [
             "C++17",
             "std::atomic",
@@ -377,8 +377,8 @@
         {
           "slug": "project-07-seqlock",
           "path": "projects/phase-3-lockfree-concurrency/project-07-seqlock",
-          "title": "Seqlocks & Wait-Free Reads",
-          "description": "Implement a templated Seqlock<T> with version counter and acquire/release orderings, verify zero torn reads over 480 M read operations, benchmark it against shared_mutex for a one-writer/many-reader workload, and analyze retry rate at different write frequencies.",
+          "title": "Seqlocks for Read-Mostly Data",
+          "description": "Implement a templated Seqlock<T> with version counter and acquire/release orderings, stress-test it for torn reads, check it with ThreadSanitizer, benchmark it against shared_mutex for a one-writer/many-reader workload, and analyze retry rate at different write frequencies.",
           "tech": [
             "C++17",
             "std::atomic",
@@ -461,7 +461,7 @@
           "slug": "project-04-efficient-book",
           "path": "projects/phase-4-order-book/project-04-efficient-book",
           "title": "An Efficient Order Book",
-          "description": "Replace the std::map level index with a flat array indexed by price offset and the queue with an intrusive doubly-linked list, achieving O(1) add, O(1) cancel, and O(1) best-bid/ask tracking — then benchmark the 10x+ speedup over the map-based design.",
+          "description": "Replace the std::map level index with a flat array indexed by price offset and the queue with an intrusive doubly-linked list, achieving, for a bounded price range, O(1) add, average O(1) cancel (with a range scan when the best price empties) and O(1) best-bid/ask reads, then measure the difference from the map-based design.",
           "tech": [
             "C++17",
             "g++/clang++",
@@ -755,7 +755,7 @@
           "slug": "project-06-reliability-without-slowdown",
           "path": "projects/phase-6-systems-tuning-capstone/project-06-reliability-without-slowdown",
           "title": "Reliability Without Sacrificing Speed",
-          "description": "Build an async SPSC log queue, an atomic kill switch, and a stale-data graceful degradation guard — each adding under 50 ns to the hot path — and benchmark the reliability overhead versus naive synchronous alternatives.",
+          "description": "Build an async SPSC log queue, an atomic kill switch, and a stale-data graceful degradation guard — each designed to add very little to the hot path — and benchmark the reliability overhead versus naive synchronous alternatives.",
           "tech": [
             "C++20",
             "std::atomic",
